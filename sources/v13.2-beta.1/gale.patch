@@ -1,0 +1,75 @@
+From 27d0c67e3c1a514bfe6677c837b224bcb5cf1aae Mon Sep 17 00:00:00 2001
+From: dewil-dev <dewil-dev@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 08:12:57 +0000
+Subject: [PATCH] gale: Adapt device tree for crDroid 13.2 Vanilla
+
+---
+ AndroidProducts.mk |  2 +-
+ BoardConfig.mk     |  2 +-
+ lineage_gale.mk    | 30 ++++++++++++++++++++++++++++++
+ 3 files changed, 32 insertions(+), 2 deletions(-)
+ create mode 100644 lineage_gale.mk
+
+diff --git a/AndroidProducts.mk b/AndroidProducts.mk
+index 814ddd1..7b1ab4b 100644
+--- a/AndroidProducts.mk
++++ b/AndroidProducts.mk
+@@ -5,5 +5,5 @@
+ #
+ 
+ PRODUCT_MAKEFILES := \
+-    $(LOCAL_DIR)/infinity_gale.mk
++    $(LOCAL_DIR)/lineage_gale.mk
+ 
+diff --git a/BoardConfig.mk b/BoardConfig.mk
+index 7c69344..7cb4cc6 100644
+--- a/BoardConfig.mk
++++ b/BoardConfig.mk
+@@ -122,7 +122,7 @@ BOARD_SUPER_PARTITION_SIZE := 7516192768
+ BOARD_SUPER_PARTITION_GROUPS := mediatek_dynamic_partitions
+ BOARD_MEDIATEK_DYNAMIC_PARTITIONS_PARTITION_LIST := system system_ext vendor product
+ BOARD_MEDIATEK_DYNAMIC_PARTITIONS_SIZE := 7515140094
+--include vendor/infinity/config/BoardConfigReservedSize.mk
++-include vendor/lineage/config/BoardConfigReservedSize.mk
+ 
+ BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
+ BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := erofs
+diff --git a/lineage_gale.mk b/lineage_gale.mk
+new file mode 100644
+index 0000000..0fca20b
+--- /dev/null
++++ b/lineage_gale.mk
+@@ -0,0 +1,30 @@
++#
++# Copyright (C) 2024 The LineageOS Project
++#
++# SPDX-License-Identifier: Apache-2.0
++#
++
++# Inherit from those products. Most specific first.
++$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
++$(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
++
++# Inherit from device makefile.
++$(call inherit-product, device/xiaomi/gale/device.mk)
++
++# Inherit some common LineageOS stuff.
++WITH_GMS := false
++TARGET_FACE_UNLOCK_SUPPORTED := true
++WITH_GAPPS := false
++$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
++
++PRODUCT_NAME := lineage_gale
++PRODUCT_DEVICE := gale
++PRODUCT_MANUFACTURER := Xiaomi
++PRODUCT_BRAND := Redmi
++PRODUCT_MODEL := 23106RN0DA
++
++PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
++
++PRODUCT_BUILD_PROP_OVERRIDES += \
++    BuildDesc="missi-user 15 AP3A.240905.015.A2 OS2.0.6.0.VGPMIXM release-keys" \
++    BuildFingerprint=alps/missi/missi:15/AP3A.240905.015.A2/OS2.0.6.0.VGPMIXM:user/release-keys
+-- 
+2.43.0
+

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <remote name="gale-github" fetch="https://github.com/" />
+
+    <project path="device/xiaomi/gale"
+        name="dewil-dev/android_device_xiaomi_gale"
+        remote="gale-github"
+        revision="e41d2a07715fb87b014e530e90312785ff65f0dc" />
+
+    <project path="vendor/xiaomi/gale"
+        name="Mayuri-Chan/proprietary_vendor_xiaomi_gale"
+        remote="gale-github"
+        revision="d22371efdaa17e11e7d62d28b56fa258827e441d" />
+
+    <project path="kernel/xiaomi/gale"
+        name="dewil-dev/kernel_xiaomi_gale"
+        remote="gale-github"
+        revision="1a359b6a4d6d2c80f6d21d2d94720e2363c66bfc" />
+
+    <project path="device/mediatek/sepolicy_vndr"
+        name="LineageOS/android_device_mediatek_sepolicy_vndr"
+        remote="gale-github"
+        revision="84712e40a702940183fff33b974c449c45d3c3f8" />
+
+    <project path="hardware/mediatek"
+        name="LineageOS/android_hardware_mediatek"
+        remote="gale-github"
+        revision="068b759ef7f831c2c29bb760fed9ee56d461fccc" />
+
+    <project path="hardware/xiaomi"
+        name="LineageOS/android_hardware_xiaomi"
+        remote="gale-github"
+        revision="7ce268770cbff0a14a4bbb73d88b26b00e967391" />
+</manifest>

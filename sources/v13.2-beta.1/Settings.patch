@@ -1,0 +1,27 @@
+From c0a783bdac92386509773c1c1d059571ba0edccc Mon Sep 17 00:00:00 2001
+From: dewil-dev <dewil-dev@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 09:25:28 +0000
+Subject: [PATCH] Settings: Set dewil-dev as unofficial device maintainer
+
+---
+ .../deviceinfo/firmwareversion/BuildMaintainerPreference.kt   | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/src/com/android/settings/deviceinfo/firmwareversion/BuildMaintainerPreference.kt b/src/com/android/settings/deviceinfo/firmwareversion/BuildMaintainerPreference.kt
+index 4fe5919..56bf239 100644
+--- a/src/com/android/settings/deviceinfo/firmwareversion/BuildMaintainerPreference.kt
++++ b/src/com/android/settings/deviceinfo/firmwareversion/BuildMaintainerPreference.kt
+@@ -127,9 +127,7 @@ class BuildMaintainerPreference :
+     }
+ 
+     private fun unofficialLabel(context: Context): String =
+-        safeGetString(context, R.string.build_maintainer_unofficial)
+-            .trim()
+-            .ifEmpty { "Unofficial" }
++        "dewil-dev"
+ 
+     private fun isOfficiallySigned(context: Context): Boolean {
+         officialSigned?.let { return it }
+-- 
+2.43.0
+
